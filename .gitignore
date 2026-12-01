@@ -1,0 +1,9 @@
+# Editor & OS junk
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Runtime / transient state inside tracked configs
+.config/micro/buffers/
+.config/nirimod/backups/
