@@ -11,6 +11,8 @@ return {
         vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
         vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
+        vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "none", ctermbg = "none" })
+        vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = "none", ctermbg = "none" })
       end
 
     
@@ -26,5 +28,17 @@ return {
         make_transparent()
       end
     end,
-  },
+    },
+    {
+        "nvim-lualine/lualine.nvim",
+        dependencies = {
+          "nvim-tree/nvim-web-devicons"
+        },
+        opts = {
+          options = {
+            theme = "auto",
+            globalstatus = true,
+          },
+        },
+  }
 }

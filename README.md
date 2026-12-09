@@ -13,3 +13,4 @@ To sync, commit, and push:
 # or with a custom message:
 ./sync.sh -m "Update dotfiles"
 ```
+~

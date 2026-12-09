@@ -1,5 +1,10 @@
 schema_version = 1
 
 [browser]
+directories_first = true
+hidden_last = false
+show_hidden = true
 show_preview = false
-view_mode = "grid"
+sort_by = "name"
+sort_descending = false
+view_mode = "list"
