@@ -13,13 +13,6 @@ return {
     },
   },
 
-  -- Animação suave do cursor (tipo Neovide) no terminal
-  {
-    "sphamba/smear-cursor.nvim",
-    event = "VeryLazy",
-    opts = {},
-  },
-
   -- Explorador de ficheiros minimalista (edita pastas como um ficheiro normal)
   {
     "stevearc/oil.nvim",
@@ -85,7 +78,8 @@ return {
   },
 
   -- Menu de ajuda interativo ao carregar em <Space>
-  {
+    {
+
     "folke/which-key.nvim",
     event = "VeryLazy",
     opts = {

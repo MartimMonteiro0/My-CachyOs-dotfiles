@@ -1,0 +1,21 @@
+
+# Run `ghostty +show-config --default --docs` to view a list of
+# on Ghostty's website, at https://ghostty.org/docs/config.
+#
+# options or the bound key (default: Command + Shift + comma on macOS and
+# Control + Shift + comma on other platforms). Not all config options can be
+
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+
+background-opacity = 0.8
+theme = noctalia
+window-padding-x = 2
+window-decoration = false 
+
+resize-overlay = never
+
+confirm-close-surface = false
+
+#cursor muito fixe
+custom-shader = shaders/ghostty/cursor_sweep.glsl
