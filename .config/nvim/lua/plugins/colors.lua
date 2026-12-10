@@ -19,13 +19,15 @@ return {
         vim.api.nvim_set_hl(0, "FloatBorder", { fg = border_hl.fg, bg = float_hl.bg })
       end
 
-    
-      local sig = vim.uv.new_signal()
-      sig:start("sigusr1", vim.schedule_wrap(function()
-        vim.defer_fn(make_transparent, 50)
-      end))
+      -- Reaplica transparência de forma determinística sempre que o matugen recarregar o base16
+      local base16 = require("base16-colorscheme")
+      local orig_setup = base16.setup
+      base16.setup = function(...)
+        local res = orig_setup(...)
+        vim.schedule(make_transparent)
+        return res
+      end
 
-    
       local ok, matugen = pcall(require, "matugen")
       if ok and matugen.setup then
         matugen.setup()

@@ -81,12 +81,10 @@ return {
           map("n", "<F2>", vim.lsp.buf.rename, "Renomear símbolo")
           map("n", "<leader>rn", vim.lsp.buf.rename, "Renomear símbolo")
           map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Ações de código")
-          map({ "n", "v" }, "<leader>fm", function()
-            vim.lsp.buf.format({ async = true })
-          end, "Formatar ficheiro")
 
           -- Mostra automaticamente o popup de erro/aviso quando paras o cursor sobre um diagnóstico
           vim.api.nvim_create_autocmd("CursorHold", {
+            group = vim.api.nvim_create_augroup("user-lsp-cursorhold-" .. args.buf, { clear = true }),
             buffer = args.buf,
             callback = function()
               vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })

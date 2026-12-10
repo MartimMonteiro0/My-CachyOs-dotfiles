@@ -14,7 +14,7 @@ return {
         local api = require("nvim-tree.api")
         api.config.mappings.default_on_attach(bufnr)
 
-        -- Tecla 's' no NvimTree abre o ficheiro sempre dividindo a MAIOR janela livre (grelha equilibrada)
+        -- Tecla 's' no NvimTree abre o ficheiro dividindo a maior janela livre (módulo tiling)
         vim.keymap.set("n", "s", function()
           local node = api.tree.get_node_under_cursor()
           if not node or node.type == "directory" then
@@ -22,43 +22,9 @@ return {
             return
           end
 
-          -- Escolhe a janela de código com MAIOR área (assim 1 -> 2 -> 3 -> 4 forma sempre 2x2 equilibrado)
-          local target = nil
-          local max_area = -1
-          for _, win in ipairs(vim.api.nvim_list_wins()) do
-            local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
-            if ft ~= "NvimTree" and vim.api.nvim_win_get_config(win).relative == "" then
-              local area = vim.api.nvim_win_get_width(win) * vim.api.nvim_win_get_height(win)
-              if area >= max_area then
-                max_area = area
-                target = win
-              end
-            end
-          end
-
-          if not target then
+          if not require("config.tiling").open_file(node.absolute_path) then
             api.node.open.edit()
-            return
           end
-
-          vim.api.nvim_set_current_win(target)
-          local buf = vim.api.nvim_win_get_buf(target)
-          local is_empty = vim.api.nvim_buf_get_name(buf) == ""
-            and not vim.bo[buf].modified
-            and vim.api.nvim_buf_line_count(buf) == 1
-            and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
-
-          if not is_empty then
-            local w = vim.api.nvim_win_get_width(target)
-            local h = vim.api.nvim_win_get_height(target)
-            if w >= h * 2 then
-              vim.cmd("vsplit")
-            else
-              vim.cmd("split")
-            end
-          end
-
-          vim.cmd.edit(vim.fn.fnameescape(node.absolute_path))
         end, { buffer = bufnr, noremap = true, silent = true, desc = "Abrir em Smart Split (equilibrado)" })
       end,
     },
@@ -156,6 +122,24 @@ return {
   {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
+    opts = {},
+  },
+
+  -- Textobjects inteligentes (cia, daa, cin(, cil", etc.)
+  {
+    "nvim-mini/mini.ai",
+    version = "*",
+    event = "VeryLazy",
+    opts = {
+      n_lines = 500,
+    },
+  },
+
+  -- Manipular aspas, parênteses e tags à volta de texto (sa, sd, sr)
+  {
+    "nvim-mini/mini.surround",
+    version = "*",
+    event = "VeryLazy",
     opts = {},
   },
 
