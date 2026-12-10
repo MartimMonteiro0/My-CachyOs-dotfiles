@@ -16,3 +16,7 @@ vim.opt.splitbelow = true
 vim.opt.showmode = false
 vim.opt.swapfile = false
 vim.opt.undofile = true
+vim.opt.mousescroll = "ver:1,hor:3"
+vim.opt.smoothscroll = true
+vim.opt.scrolloff = 6
+vim.opt.winborder = "rounded"

@@ -10,9 +10,13 @@ return {
       local function make_transparent()
         vim.api.nvim_set_hl(0, "Normal", { bg = "none", ctermbg = "none" })
         vim.api.nvim_set_hl(0, "NormalNC", { bg = "none", ctermbg = "none" })
-        vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none", ctermbg = "none" })
         vim.api.nvim_set_hl(0, "NvimTreeNormal", { bg = "none", ctermbg = "none" })
         vim.api.nvim_set_hl(0, "NvimTreeNormalNC", { bg = "none", ctermbg = "none" })
+        -- Popups (K, gl, autocomplete) ficam com fundo do tema matugen + borda limpa para serem legíveis
+        local float_hl = vim.api.nvim_get_hl(0, { name = "Pmenu", link = false })
+        local border_hl = vim.api.nvim_get_hl(0, { name = "TelescopeBorder", link = false })
+        vim.api.nvim_set_hl(0, "NormalFloat", { fg = float_hl.fg, bg = float_hl.bg })
+        vim.api.nvim_set_hl(0, "FloatBorder", { fg = border_hl.fg, bg = float_hl.bg })
       end
 
     

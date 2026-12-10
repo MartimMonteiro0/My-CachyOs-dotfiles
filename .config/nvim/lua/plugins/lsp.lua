@@ -84,6 +84,14 @@ return {
           map({ "n", "v" }, "<leader>fm", function()
             vim.lsp.buf.format({ async = true })
           end, "Formatar ficheiro")
+
+          -- Mostra automaticamente o popup de erro/aviso quando paras o cursor sobre um diagnóstico
+          vim.api.nvim_create_autocmd("CursorHold", {
+            buffer = args.buf,
+            callback = function()
+              vim.diagnostic.open_float(nil, { focus = false, scope = "cursor" })
+            end,
+          })
         end,
       })
     end,

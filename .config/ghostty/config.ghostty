@@ -21,3 +21,5 @@ confirm-close-surface = false
 custom-shader = shaders/ghostty/cursor_sweep.glsl
 
 gtk-single-instance = true
+
+mouse-scroll-multiplier = 0.7
