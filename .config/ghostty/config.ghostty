@@ -19,3 +19,5 @@ confirm-close-surface = false
 
 #cursor muito fixe
 custom-shader = shaders/ghostty/cursor_sweep.glsl
+
+gtk-single-instance = true
