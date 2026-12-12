@@ -6,6 +6,6 @@ directories_first = true
 hidden_last = false
 show_hidden = true
 show_preview = false
-sort_by = "name"
+sort_by = "size"
 sort_descending = false
 view_mode = "list"

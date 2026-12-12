@@ -143,6 +143,21 @@ return {
     opts = {},
   },
 
+  -- Renderização visual de ficheiros Markdown (.md) estilo GitHub dentro do Neovim
+  {
+    "MeanderingProgrammer/render-markdown.nvim",
+    ft = { "markdown" },
+    dependencies = {
+      "nvim-treesitter/nvim-treesitter",
+      "nvim-tree/nvim-web-devicons",
+    },
+    opts = {
+      completions = {
+        blink = { enabled = true },
+      },
+    },
+  },
+
   -- Pré-visualização de cores CSS/hex no código
   {
     "brenoprata10/nvim-highlight-colors",

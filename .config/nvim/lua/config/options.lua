@@ -19,4 +19,6 @@ vim.opt.undofile = true
 vim.opt.mousescroll = "ver:1,hor:3"
 vim.opt.smoothscroll = true
 vim.opt.scrolloff = 6
+vim.opt.linebreak = true
+vim.opt.breakindent = true
 vim.opt.winborder = "rounded"
