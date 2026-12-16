@@ -22,7 +22,6 @@ return {
       {
         "mason-org/mason-lspconfig.nvim",
         opts = {
-          -- Minimalista: instala apenas lua_ls por defeito; adiciona outros quando precisares via :Mason
           ensure_installed = {
             "lua_ls",
           },
@@ -38,7 +37,6 @@ return {
         root_markers = { ".git" },
       })
 
-      -- Ativa LSPs que já tenhas instalados no sistema (ex: rust-analyzer via rustup/cargo)
       if vim.fn.executable("rust-analyzer") == 1 then
         vim.lsp.enable("rust_analyzer")
       end
@@ -82,7 +80,6 @@ return {
           map("n", "<leader>rn", vim.lsp.buf.rename, "Renomear símbolo")
           map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Ações de código")
 
-          -- Mostra automaticamente o popup de erro/aviso quando paras o cursor sobre um diagnóstico
           vim.api.nvim_create_autocmd("CursorHold", {
             group = vim.api.nvim_create_augroup("user-lsp-cursorhold-" .. args.buf, { clear = true }),
             buffer = args.buf,

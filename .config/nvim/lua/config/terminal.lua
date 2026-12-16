@@ -1,15 +1,13 @@
 local tiling = require("config.tiling")
 
--- Navegação fluida a partir do modo terminal (salta entre código, NvimTree e terminais)
+
 vim.keymap.set("t", "<C-h>", [[<C-\><C-n><C-w>h]], { desc = "Janela à esquerda" })
 vim.keymap.set("t", "<C-j>", [[<C-\><C-n><C-w>j]], { desc = "Janela abaixo" })
 vim.keymap.set("t", "<C-k>", [[<C-\><C-n><C-w>k]], { desc = "Janela acima" })
 vim.keymap.set("t", "<C-l>", [[<C-\><C-n><C-w>l]], { desc = "Janela à direita" })
 vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Sair do modo terminal" })
 
--- Abre um terminal como janela normal em grelha equilibrada (igual ao 's' no NvimTree)
 local function open_tiled_terminal()
-  -- Se já estiveres num terminal e carregares em Ctrl+\, fecha-o sem deixar shells órfãs
   if vim.bo.buftype == "terminal" then
     tiling.close_win()
     return

@@ -1,5 +1,4 @@
 return {
-  -- Barra lateral de ficheiros (estilo VS Code)
   {
     "nvim-tree/nvim-tree.lua",
     cmd = { "NvimTreeToggle", "NvimTreeFocus" },
@@ -14,7 +13,6 @@ return {
         local api = require("nvim-tree.api")
         api.config.mappings.default_on_attach(bufnr)
 
-        -- Tecla 's' no NvimTree abre o ficheiro dividindo a maior janela livre (módulo tiling)
         vim.keymap.set("n", "s", function()
           local node = api.tree.get_node_under_cursor()
           if not node or node.type == "directory" then
@@ -30,7 +28,6 @@ return {
     },
   },
 
-  -- Scroll animado suave para Ctrl+d / Ctrl+u / zz
   {
     "karb94/neoscroll.nvim",
     event = "VeryLazy",
@@ -39,7 +36,6 @@ return {
     },
   },
 
-  -- Explorador de ficheiros minimalista (edita pastas como um ficheiro normal)
   {
     "stevearc/oil.nvim",
     cmd = "Oil",
@@ -52,7 +48,6 @@ return {
     },
   },
 
-  -- Indicadores de Git na margem + ações por bloco
   {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
@@ -71,7 +66,6 @@ return {
     },
   },
 
-  -- Diff visual estilo Zed/VS Code (lista de ficheiros alterados à direita + diff lado a lado)
   {
     "sindrets/diffview.nvim",
     cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory" },
@@ -100,7 +94,6 @@ return {
     },
   },
 
-  -- Git completo dentro do Neovim (:Git)
   {
     "tpope/vim-fugitive",
     cmd = "Git",
@@ -109,7 +102,6 @@ return {
     },
   },
 
-  -- Histórico visual de Undo
   {
     "mbbill/undotree",
     cmd = "UndotreeToggle",
@@ -118,14 +110,12 @@ return {
     },
   },
 
-  -- Fecha automaticamente parênteses, aspas e chavetas
   {
     "windwp/nvim-autopairs",
     event = "InsertEnter",
     opts = {},
   },
 
-  -- Textobjects inteligentes (cia, daa, cin(, cil", etc.)
   {
     "nvim-mini/mini.ai",
     version = "*",
@@ -135,7 +125,6 @@ return {
     },
   },
 
-  -- Manipular aspas, parênteses e tags à volta de texto (sa, sd, sr)
   {
     "nvim-mini/mini.surround",
     version = "*",
@@ -143,7 +132,6 @@ return {
     opts = {},
   },
 
-  -- Renderização visual de ficheiros Markdown (.md) estilo GitHub dentro do Neovim
   {
     "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
@@ -158,14 +146,12 @@ return {
     },
   },
 
-  -- Pré-visualização de cores CSS/hex no código
   {
     "brenoprata10/nvim-highlight-colors",
     event = { "BufReadPre", "BufNewFile" },
     opts = {},
   },
 
-  -- Menu de ajuda interativo ao carregar em <Space>
     {
 
     "folke/which-key.nvim",

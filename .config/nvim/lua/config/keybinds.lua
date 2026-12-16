@@ -3,7 +3,7 @@ local tiling = require("config.tiling")
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>cd", vim.cmd.Ex, { desc = "Netrw explorer" })
 
--- Tiling / Splits (estilo Hyprland)
+-- Tiling / Splits 
 vim.keymap.set("n", "<leader>ss", function()
   tiling.smart_split()
 end, { desc = "Smart split (janela atual)" })

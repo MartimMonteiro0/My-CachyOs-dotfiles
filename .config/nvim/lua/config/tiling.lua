@@ -1,6 +1,5 @@
 local M = {}
 
--- Filetypes auxiliares que o tiling ignora ao escolher ou trocar janelas
 local IGNORED_FILETYPES = {
   NvimTree = true,
   undotree = true,
@@ -70,9 +69,6 @@ local function clear_zoom()
   zoom_state[vim.api.nvim_get_current_tabpage()] = nil
 end
 
---- Divide uma janela de forma equilibrada (vsplit se w >= h * 2, senão split).
---- opts.use_largest: escolhe a maior janela de código do tab atual
---- opts.reuse_empty: reutiliza a janela se tiver um buffer vazio sem alterações
 function M.smart_split(opts)
   opts = opts or {}
   local target
@@ -118,7 +114,6 @@ end
 function M.equalize()
   clear_zoom()
   vim.cmd("wincmd =")
-  -- Mantém a largura fixa do NvimTree após equalizar
   for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
     local buf = vim.api.nvim_win_get_buf(win)
     if vim.bo[buf].filetype == "NvimTree" then
@@ -153,7 +148,6 @@ function M.toggle_zoom()
   return true
 end
 
---- Redimensionamento direcional previsível (não inverte nas bordas)
 function M.resize(dir, amount)
   amount = amount or 3
   clear_zoom()
@@ -184,7 +178,6 @@ function M.resize(dir, amount)
   end
 end
 
---- Troca a janela atual com a janela vizinha na direção indicada ("h", "j", "k", "l")
 function M.swap(dir)
   local cur_win = vim.api.nvim_get_current_win()
   if not M.is_tilable(cur_win) then
@@ -237,7 +230,6 @@ function M.close_win()
   pcall(vim.cmd, "close")
 end
 
--- Reequilibra automaticamente ao redimensionar a janela do terminal do SO
 vim.api.nvim_create_autocmd("VimResized", {
   group = vim.api.nvim_create_augroup("tiling-auto-equalize", { clear = true }),
   callback = function()
