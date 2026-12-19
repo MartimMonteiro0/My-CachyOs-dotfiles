@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+active=$(tmux list-sessions -F "[tmux] #{session_name}" 2>/dev/null)
+
+projects=$(find ~/Projectos -mindepth 1 -maxdepth 1 -type d 2>/dev/null)
+extras=$(printf "%s\n" \
+    "$HOME/.config/nvim" \
+    "$HOME/.config/tmux" \
+    "$HOME/.config/niri")
+
+selected=$(printf "%s\n%s\n%s\n" "$active" "$projects" "$extras" | sed '/^$/d' | fzf)
+[[ -z "$selected" ]] && exit 0
+
+if [[ "$selected" == "[tmux] "* ]]; then
+    session="${selected#\[tmux\] }"
+else
+    session=$(basename "$selected" | tr . _)
+    if ! tmux has-session -t="$session" 2>/dev/null; then
+        tmux new-session -ds "$session" -c "$selected"
+    fi
+fi
+
+if [[ -n "$TMUX" ]]; then
+    tmux switch-client -t "$session"
+else
+    tmux attach-session -t "$session"
+fi
