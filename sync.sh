@@ -42,6 +42,7 @@ CONFIG_ITEMS=(
   shelly
   starship.toml
   sway
+  tmux
   umbriel
   user-dirs.dirs
   user-dirs.locale
