@@ -6,14 +6,14 @@ return {
     "nvim-telescope/telescope.nvim",
   },
   keys = {
-    { "<leader>a", function() require("harpoon"):list():add() end, desc = "Harpoon: adicionar ficheiro" },
-    { "<C-e>", function() local h = require("harpoon"); h.ui:toggle_quick_menu(h:list()) end, desc = "Harpoon: abrir menu" },
-    { "<leader>1", function() require("harpoon"):list():select(1) end, desc = "Harpoon: ficheiro 1" },
-    { "<leader>2", function() require("harpoon"):list():select(2) end, desc = "Harpoon: ficheiro 2" },
-    { "<leader>3", function() require("harpoon"):list():select(3) end, desc = "Harpoon: ficheiro 3" },
-    { "<leader>4", function() require("harpoon"):list():select(4) end, desc = "Harpoon: ficheiro 4" },
-    { "<C-p>", function() require("harpoon"):list():prev() end, desc = "Harpoon: anterior" },
-    { "<C-n>", function() require("harpoon"):list():next() end, desc = "Harpoon: próximo" },
+    { "<leader>a", function() require("harpoon"):list():add() end, desc = "Harpoon: add file" },
+    { "<C-e>", function() local h = require("harpoon"); h.ui:toggle_quick_menu(h:list()) end, desc = "Harpoon: toggle menu" },
+    { "<leader>1", function() require("harpoon"):list():select(1) end, desc = "Harpoon: file 1" },
+    { "<leader>2", function() require("harpoon"):list():select(2) end, desc = "Harpoon: file 2" },
+    { "<leader>3", function() require("harpoon"):list():select(3) end, desc = "Harpoon: file 3" },
+    { "<leader>4", function() require("harpoon"):list():select(4) end, desc = "Harpoon: file 4" },
+    { "<C-p>", function() require("harpoon"):list():prev() end, desc = "Harpoon: previous file" },
+    { "<C-n>", function() require("harpoon"):list():next() end, desc = "Harpoon: next file" },
     {
       "<leader>fl",
       function()
@@ -32,7 +32,7 @@ return {
           })
           :find()
       end,
-      desc = "Harpoon: abrir no Telescope",
+      desc = "Harpoon: open in Telescope",
     },
   },
   opts = {},

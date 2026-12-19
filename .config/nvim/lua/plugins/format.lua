@@ -9,7 +9,7 @@ return {
         require("conform").format({ async = true, lsp_format = "fallback" })
       end,
       mode = { "n", "v" },
-      desc = "Formatar ficheiro / seleção",
+      desc = "Format file / selection",
     },
   },
   opts = {

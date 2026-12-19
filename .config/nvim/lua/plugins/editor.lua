@@ -4,27 +4,11 @@ return {
     cmd = { "NvimTreeToggle", "NvimTreeFocus" },
     dependencies = { "nvim-tree/nvim-web-devicons" },
     keys = {
-      { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "Barra lateral de ficheiros" },
+      { "<leader>e", "<cmd>NvimTreeToggle<CR>", desc = "Toggle file tree" },
     },
     opts = {
       view = { width = 32 },
       renderer = { group_empty = true },
-      on_attach = function(bufnr)
-        local api = require("nvim-tree.api")
-        api.config.mappings.default_on_attach(bufnr)
-
-        vim.keymap.set("n", "s", function()
-          local node = api.tree.get_node_under_cursor()
-          if not node or node.type == "directory" then
-            api.node.open.edit()
-            return
-          end
-
-          if not require("config.tiling").open_file(node.absolute_path) then
-            api.node.open.edit()
-          end
-        end, { buffer = bufnr, noremap = true, silent = true, desc = "Abrir em Smart Split (equilibrado)" })
-      end,
     },
   },
 
@@ -41,7 +25,7 @@ return {
     cmd = "Oil",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     keys = {
-      { "-", "<cmd>Oil<CR>", desc = "Abrir explorador (Oil)" },
+      { "-", "<cmd>Oil<CR>", desc = "Open parent directory (Oil)" },
     },
     opts = {
       view_options = { show_hidden = true },
@@ -57,11 +41,11 @@ return {
         local map = function(lhs, rhs, desc)
           vim.keymap.set("n", lhs, rhs, { buffer = bufnr, desc = "Git: " .. desc })
         end
-        map("]c", function() gs.nav_hunk("next") end, "Próxima alteração")
-        map("[c", function() gs.nav_hunk("prev") end, "Alteração anterior")
-        map("<leader>gp", gs.preview_hunk, "Pré-visualizar alteração")
-        map("<leader>gr", gs.reset_hunk, "Reverter alteração")
-        map("<leader>gb", gs.blame_line, "Blame da linha")
+        map("]c", function() gs.nav_hunk("next") end, "Next hunk")
+        map("[c", function() gs.nav_hunk("prev") end, "Previous hunk")
+        map("<leader>gp", gs.preview_hunk, "Preview hunk")
+        map("<leader>gr", gs.reset_hunk, "Reset hunk")
+        map("<leader>gb", gs.blame_line, "Blame line")
       end,
     },
   },
@@ -80,9 +64,9 @@ return {
             vim.cmd("DiffviewClose")
           end
         end,
-        desc = "Git: abrir/fechar Diffview",
+        desc = "Git: toggle Diffview",
       },
-      { "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", desc = "Git: histórico deste ficheiro" },
+      { "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", desc = "Git: current file history" },
     },
     opts = {
       file_panel = {
@@ -162,7 +146,6 @@ return {
         { "<leader>g", group = "Git" },
         { "<leader>c", group = "Code / Explorer" },
         { "<leader>r", group = "Rename" },
-        { "<leader>s", group = "Splits (Janelas)" },
       },
     },
   },

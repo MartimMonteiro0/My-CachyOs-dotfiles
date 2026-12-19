@@ -68,17 +68,17 @@ return {
             vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, desc = "LSP: " .. desc })
           end
 
-          map("n", "K", vim.lsp.buf.hover, "Documentação")
-          map("n", "gd", vim.lsp.buf.definition, "Ir para definição")
-          map("n", "gD", vim.lsp.buf.declaration, "Ir para declaração")
-          map("n", "gi", vim.lsp.buf.implementation, "Ir para implementação")
-          map("n", "go", vim.lsp.buf.type_definition, "Ir para tipo")
-          map("n", "gr", vim.lsp.buf.references, "Ver referências")
-          map("n", "gs", vim.lsp.buf.signature_help, "Assinatura da função")
-          map("n", "gl", vim.diagnostic.open_float, "Ver erro da linha")
-          map("n", "<F2>", vim.lsp.buf.rename, "Renomear símbolo")
-          map("n", "<leader>rn", vim.lsp.buf.rename, "Renomear símbolo")
-          map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Ações de código")
+          map("n", "K", vim.lsp.buf.hover, "Hover documentation")
+          map("n", "gd", vim.lsp.buf.definition, "Go to definition")
+          map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
+          map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
+          map("n", "go", vim.lsp.buf.type_definition, "Go to type definition")
+          map("n", "gr", vim.lsp.buf.references, "References")
+          map("n", "gs", vim.lsp.buf.signature_help, "Signature help")
+          map("n", "gl", vim.diagnostic.open_float, "Line diagnostics")
+          map("n", "<F2>", vim.lsp.buf.rename, "Rename symbol")
+          map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
+          map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
 
           vim.api.nvim_create_autocmd("CursorHold", {
             group = vim.api.nvim_create_augroup("user-lsp-cursorhold-" .. args.buf, { clear = true }),
